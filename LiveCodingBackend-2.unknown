@@ -1,0 +1,37 @@
+Backend
+
+📋 Struktur Umum Tugas
+Setiap kandidat diharapkan untuk:
+
+1. Membuat Skema MySQL yang diperlukan.
+2. Mengimplementasikan Endpoint API REST (menggunakan package net/http standar atau framework ringan seperti Echo/Fiber/Gin, pilihan diserahkan kepada kandidat).
+3. Menangani Error dengan baik (kode status HTTP yang sesuai, logging dasar).
+4. Menyertakan instruksi run yang jelas (misalnya, script main.go).
+5. Siapkan postman untuk testing
+6. Memahami instruksi yang di berikan
+---------
+Transfer Uang dengan Transaksi Database (MySQL Transaction Focus)
+Tujuan
+Menguji pemahaman kandidat tentang atomicity dan penggunaan transaksi database (BEGIN, COMMIT, ROLLBACK) untuk menjaga integritas data.
+
+Skema MySQL (accounts)
+
+Kolom          Tipe Data          Keterangan
+id             INT PRIMARY KEY    ID Akun
+account_number VARCHAR(50),Nomor  Akun Unik
+balance        "DECIMAL(15, 2)"   Saldo Akun
+
+Endpoint yang Harus Diimplementasikan
+POST	/transfers	Melakukan transfer dana
+
+
+Detail Tugas
+Endpoint POST /transfers menerima payload JSON: {"sender_account": "A123", "receiver_account": "B456", "amount": 100.00}.
+
+	1. Kandidat harus menggunakan transaksi database tunggal.
+	2. Langkah-langkah dalam transaksi:
+		- Kurangi saldo di akun pengirim (sender_account).
+		- Periksa apakah saldo pengirim mencukupi (jika tidak, lakukan ROLLBACK dan kembalikan error 400).
+		- Tambahkan saldo di akun penerima (receiver_account).
+	3. Jika kedua operasi berhasil, lakukan COMMIT. Jika ada langkah yang gagal, lakukan ROLLBACK.
+	4. Implementasikan endpoint sederhana GET /accounts/{account_number} untuk memverifikasi saldo setelah transfer.

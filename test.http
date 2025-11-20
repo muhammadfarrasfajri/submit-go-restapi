@@ -1,0 +1,32 @@
+### Index
+GET http://localhost:8080/account/ACC123456789
+
+### Show
+GET http://localhost:8080/api/
+
+### Create
+POST  http://localhost:8080/account/
+
+{
+  "id": 2,
+  "account_number": "ACC123456733",
+  "balance": 150000.75
+}
+
+
+### Transfers
+POST  http://localhost:8080/transfers/
+
+{
+    "sender_account": "ACC12349999", 
+    "receiver_account": "ACC123456733",
+    "amount": 100.00
+}
+
+
+### Update
+PUT  http://localhost:8080/api/
+
+
+### Delete
+DELETE http://localhost:8080/api/
